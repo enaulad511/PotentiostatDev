@@ -1,0 +1,126 @@
+BoxLayout:
+    orientation: 'vertical'
+    padding: 10
+    spacing: 10
+
+    TabbedPanel:
+        do_default_tab: False
+
+        TabbedPanelItem:
+            text: "Controls"
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 10
+                spacing: 10
+                ScrollView:
+                    BoxLayout:
+                        orientation: 'vertical'
+                        size_hint_y: None
+                        height: self.minimum_height
+
+                        Button:
+                            text: "Scan Devices"
+                            size_hint_y: None
+                            height: 50
+                            on_release: app.scan()
+
+                        Spinner:
+                            id: device_dropdown
+                            text: "Select Device"
+                            values: []  # This will be populated dynamically
+                            size_hint_y: None
+                            height: 50
+                            on_text: app.on_device_select(self.text)
+
+                        Button:
+                            text: "Retrieve Services"
+                            size_hint_y: None
+                            height: 50
+                            on_release: app.find_services()
+
+                        ToggleButton:
+                            id: toggle_autoselect
+                            text: "Auto Select Device (Off)"
+                            size_hint_y: None
+                            height: 50
+                            on_state:
+                                app._toggle('auto_select_device', self.state == 'down')
+
+                        TextInput:
+                            id: script_area
+                            hint_text: "MethodSCRIPT code here..."
+                            font_size: 16
+                            multiline: True
+                            background_color: (0, 0, 0, 1)
+                            foreground_color: (1, 1, 1, 1)
+                            write_tab: False
+                            padding: [10, 10]
+                            size_hint: 1, None
+                            height: 484
+                            on_text: app.change_textinput('methodscript', self.text)
+
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: self.minimum_height
+
+                            Button:
+                                text: "Update Data Chunk Size"
+                                size_hint_y: None
+                                height: 50
+                                on_release: app.connect_and_run('ACS')
+                                size_hint_x: 0.25
+
+                            TextInput:
+                                id: chunk_size
+                                hint_text: "Enter a number (2-80)"
+                                font_size: 16
+                                multiline: False
+                                input_filter: 'int'  # Restrict input to integers
+                                size_hint_y: None
+                                height: 50
+                                on_text_validate: app.validate_chunksize(self.text)  # When the Enter key is pressed
+                                size_hint_x: 0.75
+                                on_text: app.change_textinput('chunksize', self.text)
+
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: self.minimum_height
+
+                            Button:
+                                text: "Select Solution"
+                                size_hint_y: None
+                                height: 50
+                                on_release: app.connect_and_run('SSN')
+
+                            Spinner:
+                                id: soluion_dropdown
+                                text: "Solution Number"
+                                values: ['0', '1', '2', '3', '4', '5', '6', '7']
+                                size_hint_y: None
+                                height: 50
+
+                        Button:
+                            text: "Update MethodSCRIPT"
+                            size_hint_y: None
+                            height: 50
+                            on_release: app.connect_and_run('FNM')
+
+                        Button:
+                            text: "Run Cycles"
+                            size_hint_y: None
+                            height: 50
+                            on_release: app.connect_and_run('RCN')
+                        
+                        Button:
+                            text: "Run Fake Cycles"
+                            size_hint_y: None
+                            height: 50
+                            on_release: app.fake_cycles()
+
+        TabbedPanelItem:
+            text: "Animated Plot"
+            BoxLayout:
+                id: plot_container
+                orientation: 'vertical'

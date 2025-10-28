@@ -1,0 +1,10 @@
+output
+venv
+assets
+build
+storage
+
+src/main/controller/testing.py
+.idea
+
+*__pycache__
